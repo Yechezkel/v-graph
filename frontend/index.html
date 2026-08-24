@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoIP Graph Explorer</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <h1>VoIP Graph</h1>
+    <button id="refresh-btn" type="button">Refresh</button>
+    <button id="seed-btn" type="button" class="secondary">Load Mock Data</button>
+
+    <section class="panel">
+      <h2>Filters</h2>
+      <label>Geography
+        <select id="geo-filter">
+          <option value="all">All</option>
+          <option value="with">Only with geography</option>
+          <option value="without">Only without geography</option>
+        </select>
+      </label>
+      <label>Min weight: <span id="weight-value">0</span>
+        <input type="range" id="weight-filter" min="0" max="100" value="0">
+      </label>
+      <div>
+        <span>Edge types</span>
+        <div id="edge-type-filters" class="checkbox-list"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Add Node</h2>
+      <form id="node-form">
+        <label class="checkbox-line"><input type="checkbox" id="node-has-geo"> has_geography</label>
+        <div id="node-props" class="prop-rows"></div>
+        <button type="button" class="secondary" onclick="addPropRow('node-props')">+ Property</button>
+        <button type="submit">Create Node</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Add Edge</h2>
+      <form id="edge-form">
+        <label>Source <select id="edge-source" required></select></label>
+        <label>Target <select id="edge-target" required></select></label>
+        <label>Type <input type="text" id="edge-type" placeholder="CONNECTED_TO" required></label>
+        <label>Weight (0-100) <input type="number" id="edge-weight" min="0" max="100" value="50" required></label>
+        <div id="edge-props" class="prop-rows"></div>
+        <button type="button" class="secondary" onclick="addPropRow('edge-props')">+ Property</button>
+        <button type="submit">Create Edge</button>
+      </form>
+    </section>
+
+    <section class="panel" id="details-panel" hidden>
+      <h2>Details</h2>
+      <div id="details-content"></div>
+    </section>
+  </aside>
+  <main id="cy"></main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
